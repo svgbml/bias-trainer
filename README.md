@@ -5,6 +5,9 @@ Verandert informatie uit een dossier wat je in een spoor ziet? Beoordeel hetzelf
 *English: judge the same forensic trace with and without case information and see how far your judgement moves. Use the English button at the top right.*
 
 <!-- screenshots:start -->
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/overview-dark.png"><img src="docs/screenshots/overview.png" alt="Een vingerspoor beoordelen in Biastrainer, met een geopend dossier ernaast" width="1200"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/result-dark.png"><img src="docs/screenshots/result.png" alt="Het resultaat van een meetronde: per spoor het oordeel met en zonder dossier" width="1200"></picture>
 <!-- screenshots:end -->
 
 **Alle sporen, zaken en dossiers zijn verzonnen.**
