@@ -68,12 +68,18 @@ const TOOL = require('./tool.js');
       check(await page.evaluate(() => S.phase === 4 && S.log.length) === (change ? 4 : 3), 'log');
       await shot(`step4-${change}`);
     }
+    const sent = () => page.evaluate(() => { const a = $('panel').querySelector('#progressLink:not([hidden]) a'); return a ? JSON.stringify(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(a.href.split('voortgang=')[1].replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0)))).p.map((x) => x.slice(2))) : null; });
+    await page.click('#modes [data-mode=M]');
+    const first = await sent(), right = await page.evaluate(() => [M.result.blindRight, M.result.fileRight]);
+    check(first === JSON.stringify([[right[0], 8], [right[1], 8]]), `progress after a round: ${first}`);
     await page.click('#modes [data-mode=D]');
     await shot('sort');
     await page.click('#panel .row .act'); check(await page.textContent('#status') !== '', 'checked without sorting');
     for (const i of [0, 1, 2, 3, 4, 5, 6]) await page.locator('.slip').nth(i).locator('.choice').nth(i % 3).click();
     await page.click('#panel .row .act');
     check(await page.locator('.slip.good, .slip.bad').count() === 7, 'sorting not marked');
+    const good = await page.locator('.slip.good').count();
+    for (const _ of [1, 2]) { check(await sent() === JSON.stringify([[right[0], 8], [right[1], 8], [good, 7]]), `progress after sorting: ${await sent()}`); await page.click('#lang'); } // another language is not another try
     await shot('sort-done');
     // Several rounds together.
     await page.evaluate(() => { remember('rounds', [[2, 1, 3, 0], [1, -1, 2, 1], [-2, 0, -1, 1], [4, 2, 0, 3]].map((diffs, i) => ({ code: `M-00${i}1`, at: 0, diffs }))); });
@@ -81,6 +87,9 @@ const TOOL = require('./tool.js');
     await shot('history');
     await page.click('#help');
     await shot('help');
+    check(await page.locator('#feedback').count() === 1 || await page.locator('#about a[href*="/issues/new"]').count() === 1, 'no feedback link');
+    await page.click('#clear'); await page.click('#clear'); await page.locator('#about form .act').click();
+    check(await sent() === null, 'progress left after clearing');
     await context.close();
   }));
   await browser.close();

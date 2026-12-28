@@ -41,7 +41,11 @@ Installeren is niet nodig.
 
 ## Internet en updates
 
-Alles gebeurt op je eigen apparaat; ook je rondes blijven daar. Het programma kijkt hoogstens één keer per dag bij GitHub of er een nieuwe versie is; uitzetten kan bij *Uitleg*. Met *Bijwerken* vervangt het zichzelf in Chrome en Edge. In andere browsers download je zo het nieuwe bestand.
+Alles gebeurt op je eigen apparaat; ook je resultaten blijven daar. Het programma kijkt hoogstens één keer per dag bij GitHub of er een nieuwe versie is; uitzetten kan bij *Uitleg*. Met *Bijwerken* vervangt het zichzelf in Chrome en Edge. In andere browsers download je zo het nieuwe bestand.
+
+*Naar mijn voortgang* opent [de pagina met de resultaten van alle oefentools](https://svgbml.github.io/#voortgang). De link bevat alleen totalen: hoe vaak je oordeel aan de goede kant lag, zonder en met dossier, en je score bij *Dossier sorteren*. Dat deel van de link gaat niet naar een server.
+
+*Feedback* onder *Uitleg* opent een bericht op GitHub met alleen de versie, je browser en de taal ingevuld. Je leest het zelf na voordat je het verstuurt.
 
 ## Bronnen
 

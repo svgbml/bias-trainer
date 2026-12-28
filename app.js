@@ -116,7 +116,7 @@ function finishRound() {
   M.phase = 'done'; M.result = Round.result(M.plan, M.answers); M.look = null; remember('open', null);
   const list = recall('rounds', []);
   M.repeat = list.some((r) => r.code === M.plan.code);
-  if (!M.repeat) remember('rounds', [...list, { code: M.plan.code, at: Date.now(), diffs: M.result.diffs }]);
+  if (!M.repeat) remember('rounds', [...list, { code: M.plan.code, at: Date.now(), diffs: M.result.diffs, right: [M.result.blindRight, M.result.fileRight] }]);
 }
 function introM() {
   $('desk').hidden = true; $('panel').hidden = false; $('panel').className = 'intro';
@@ -124,6 +124,7 @@ function introM() {
   if (saved?.answers?.length && Round.parse(saved.code)) row.append(button(t('goOn', { n: saved.answers.length + 1 }), () => startRound(saved.code, saved.answers), 'act'), button(t('newRound'), () => startRound()));
   else row.append(button(t('startRound'), () => startRound(), 'act'));
   $('panel').replaceChildren(el('h2', { textContent: t('introM') }), ...TEXT[lang].introMText.map((x) => el('p', { textContent: x })), looks(true), row, codeForm('M-4821', (c) => startRound(c)), history());
+  progress();
 }
 function history() {
   const list = recall('rounds', []);
@@ -136,6 +137,11 @@ function history() {
     return li;
   }));
   return el('section', { className: 'history' }, el('h3', { textContent: t('allRounds') }), el('p', { textContent: list.length === 1 ? t('allText_one') : t('allText_more', { n: list.length, s: steps(Round.shift(all)), p: percent(Round.chance(all)) }) }), bars);
+}
+// For the page with the results of all practice tools: only totals. A round of the first try-out version has no "right" and is left out.
+function progress() {
+  const rounds = recall('rounds', []).filter((r) => r.right), sum = (i) => rounds.reduce((s, r) => s + r.right[i], 0);
+  showProgress($('panel').lastElementChild, [[...bothNames('partBlind'), sum(0), rounds.length * 8], [...bothNames('partFile'), sum(1), rounds.length * 8], [...bothNames('modeD'), ...recall('sorted', [0, 0])]]);
 }
 const side = (dir) => (dir === Round.SAME ? 'same' : 'other');
 function doneM() {
@@ -160,6 +166,7 @@ function doneM() {
     el('h3', { textContent: t('perTrace') }), el('p', { textContent: t('perTraceText') }),
     el('div', { className: 'traces' }, el('div', { className: 'axis' }, el('span', { textContent: `1 ${t('low')}` }), el('span', { textContent: `9 ${t('high')}` })), ...rows),
     el('div', { className: 'row' }, button(t('newRound'), () => startRound(), 'act'), el('span', { className: 'counter', textContent: `${t('code')} ${M.plan.code}` })), M.repeat ? el('p', { textContent: t('sayRepeat') }) : '', history());
+  progress();
   $('desk').hidden = M.look === null;
   if (M.look !== null) { const tr = M.plan.traces[M.look]; folder('told', tr.file); reveal(tr); }
 }
@@ -245,9 +252,10 @@ function showD() {
     return set;
   });
   const n = task.items.filter((it, i) => D.picks[i] === it.key).length;
-  const check = () => { const left = task.items.length - Object.keys(D.picks).length; if (left) return say(t('sortLeft', { n: left })); D.checked = true; say(); render(); scrollTo({ top: 0 }); };
+  const check = () => { const left = task.items.length - Object.keys(D.picks).length; if (left) return say(t('sortLeft', { n: left })); const [right, total] = recall('sorted', [0, 0]); remember('sorted', [right + task.items.filter((it, i) => D.picks[i] === it.key).length, total + task.items.length]); D.checked = true; say(); render(); scrollTo({ top: 0 }); };
   panel.replaceChildren(el('h2', { textContent: t('introD') }), el('p', { textContent: t('introDText') }), tasks, el('p', { className: 'job', textContent: task.job[L()] }), D.checked ? el('p', { className: 'told', role: 'status', textContent: t('sortScore', { n, m: task.items.length }) }) : '', ...items,
     el('div', { className: 'row' }, D.checked ? button(t('again'), () => { D = { ...D, picks: {}, checked: false, order: null }; render(); scrollTo({ top: 0 }); }, 'act') : button(t('check'), check, 'act')));
+  if (D.checked) progress();
 }
 
 // ---------- everything ----------
@@ -266,5 +274,5 @@ for (const b of $('modes').children) b.onclick = () => {
   mode = b.dataset.mode; turnNo++; say(); render(); scrollTo({ top: 0 });
 };
 start();
-$('clear').onclick = () => { if (!sure) { sure = true; $('clear').textContent = t('clearSure'); return; } sure = false; remember('rounds', []); remember('open', null); $('clear').textContent = t('cleared'); if (M.phase !== 'trial') { M = { phase: 'intro' }; render(); } };
+$('clear').onclick = () => { if (!sure) { sure = true; $('clear').textContent = t('clearSure'); return; } sure = false; remember('rounds', []); remember('sorted', [0, 0]); remember('open', null); $('clear').textContent = t('cleared'); if (M.phase !== 'trial') M = { phase: 'intro' }; if (mode === 'D' || M.phase !== 'trial') render(); };
 $('about').addEventListener('close', () => { sure = false; $('clear').textContent = t('clearRounds'); });
