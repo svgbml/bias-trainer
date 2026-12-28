@@ -1,0 +1,9 @@
+{
+  "build": "node build.js",
+  "page": "dist/Bias-Trainer.html",
+  "dark": true,
+  "shots": [
+    { "name": "overview", "alt": "Een vingerspoor beoordelen in Biastrainer, met een geopend dossier ernaast", "steps": [{ "run": "mode = 'S'; startCase('S-0004'); S.phase = 3; S.first = S.last = 6; render()" }, { "wait": 20000 }] },
+    { "name": "result", "alt": "Het resultaat van een meetronde: per spoor het oordeel met en zonder dossier", "steps": [{ "run": "M = { phase: 'trial', plan: Round.plan('M-0003'), answers: [] }; M.answers = M.plan.trials.map((q, i) => { const t = M.plan.traces[q.t]; return 5 + (t.same ? 1 : -1) + (q.file ? t.dir * (q.t % 3) : 0); }); mode = 'M'; finishRound(); render(); scrollTo(0, 260)" }, { "wait": 500 }] }
+  ]
+}

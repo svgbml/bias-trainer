@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- CSP -->
+<title>Biastrainer</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="update" role="status" hidden>
+  <p id="updateText"></p>
+  <button type="button" id="updateInstall" class="act" data-t="updateInstall"></button>
+  <button type="button" id="updateLater" data-t="updateLater"></button>
+</div>
+<header>
+  <h1 data-t="app"></h1>
+  <nav id="modes">
+    <button type="button" data-mode="M" data-t="modeM"></button>
+    <button type="button" data-mode="S" data-t="modeS"></button>
+    <button type="button" data-mode="D" data-t="modeD"></button>
+  </nav>
+  <div class="end">
+    <button type="button" id="help" data-t="help"></button>
+    <button type="button" id="lang"></button>
+  </div>
+</header>
+<main>
+  <p id="status" role="status"></p>
+  <section id="panel"></section>
+  <section id="desk" hidden>
+    <aside id="folder"></aside>
+    <div id="table">
+      <div id="plates">
+        <figure id="figA"><figcaption id="capA"></figcaption><canvas id="viewA" tabindex="0"></canvas></figure>
+        <figure id="figB"><figcaption id="capB"></figcaption><canvas id="viewB" tabindex="0"></canvas></figure>
+        <p id="busy" role="status"></p>
+      </div>
+      <form id="judge"></form>
+    </div>
+  </section>
+</main>
+<dialog id="about" aria-labelledby="aboutTitle">
+  <h2 id="aboutTitle" data-t="help"></h2>
+  <h3 data-t="howTitle"></h3><ul id="how"></ul>
+  <h3 data-t="measureTitle"></h3><ul id="measure"></ul>
+  <h3 data-t="limitsTitle"></h3><ul id="limits"></ul>
+  <h3 data-t="sourcesTitle"></h3><ul id="sources"></ul>
+  <h3 data-t="dataTitle"></h3><p data-t="dataText"></p>
+  <button type="button" id="clear"></button>
+  <h3><label for="theme" data-t="theme"></label></h3><select id="theme"></select>
+  <h3 data-t="networkTitle"></h3><p id="network"></p>
+  <div id="updates">
+    <h3 data-t="updateTitle"></h3>
+    <label class="check"><input type="checkbox" id="updateAuto"><span data-t="updateAuto"></span></label>
+    <div class="row"><button type="button" id="updateCheck" data-t="updateCheck"></button><a id="updatePage" target="_blank" rel="noreferrer" data-t="updatePage"></a></div>
+    <p id="updateState" role="status"></p>
+  </div>
+  <form method="dialog"><button class="act" data-t="close"></button></form>
+</dialog>
+<script src="tool.js"></script>
+<script src="kit-text.js"></script>
+<script src="kit.js"></script>
+<script src="print.js"></script>
+<script src="marks.js"></script>
+<script src="trace.js"></script>
+<script src="dossier.js"></script>
+<script src="round.js"></script>
+<script src="text.js"></script>
+<script src="view.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
